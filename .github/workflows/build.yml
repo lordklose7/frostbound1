@@ -12,8 +12,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.12.1'
-      - run: gradle build
+      - name: Build
+        run: |
+          ZIP=$(ls *.zip 2>/dev/null | head -n1)
+          if [ -n "$ZIP" ]; then unzip -o -q "$ZIP" -d unpacked; DIR=unpacked; else DIR=.; fi
+          FILE=$(find $DIR -name build.gradle | head -n1)
+          test -n "$FILE" || { echo "build.gradle not found"; exit 1; }
+          cd "$(dirname "$FILE")"
+          gradle build
       - uses: actions/upload-artifact@v4
         with:
           name: frostbound-jar
-          path: build/libs/*.jar
+          path: '**/build/libs/*.jar'

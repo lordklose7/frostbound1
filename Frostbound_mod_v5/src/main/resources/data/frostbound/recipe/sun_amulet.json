@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "minecraft:gold_ingot",
+  "minecraft:gold_ingot",
+  "minecraft:glowstone_dust",
+  "minecraft:amethyst_shard"
+ ],
+ "result": {
+  "id": "frostbound:sun_amulet",
+  "count": 1
+ }
+}

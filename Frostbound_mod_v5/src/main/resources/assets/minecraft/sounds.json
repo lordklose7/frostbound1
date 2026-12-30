@@ -1,0 +1,38 @@
+{
+ "entity.stray.ambient": {
+  "replace": true,
+  "sounds": [
+   "frostbound:whisper"
+  ]
+ },
+ "entity.stray.hurt": {
+  "replace": true,
+  "sounds": [
+   "frostbound:crack"
+  ]
+ },
+ "entity.stray.death": {
+  "replace": true,
+  "sounds": [
+   "frostbound:scream"
+  ]
+ },
+ "entity.wither_skeleton.ambient": {
+  "replace": true,
+  "sounds": [
+   "frostbound:roar"
+  ]
+ },
+ "entity.wither_skeleton.hurt": {
+  "replace": true,
+  "sounds": [
+   "frostbound:crack"
+  ]
+ },
+ "entity.wither_skeleton.death": {
+  "replace": true,
+  "sounds": [
+   "frostbound:roar"
+  ]
+ }
+}

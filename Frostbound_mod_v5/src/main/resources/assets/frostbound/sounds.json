@@ -1,0 +1,22 @@
+{
+ "whisper": {
+  "sounds": [
+   "frostbound:whisper"
+  ]
+ },
+ "scream": {
+  "sounds": [
+   "frostbound:scream"
+  ]
+ },
+ "roar": {
+  "sounds": [
+   "frostbound:roar"
+  ]
+ },
+ "crack": {
+  "sounds": [
+   "frostbound:crack"
+  ]
+ }
+}

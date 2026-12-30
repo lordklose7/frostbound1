@@ -1,0 +1,18 @@
+{
+ "schemaVersion": 1,
+ "id": "frostbound",
+ "version": "1.0.0",
+ "name": "Frostbound: Последняя зима",
+ "environment": "*",
+ "entrypoints": {
+  "main": [
+   "com.frostbound.Frostbound"
+  ]
+ },
+ "depends": {
+  "minecraft": "1.21.4",
+  "fabricloader": ">=0.16",
+  "java": ">=21",
+  "fabric-api": "*"
+ }
+}

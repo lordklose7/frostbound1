@@ -1,0 +1,11 @@
+{
+ "item.frostbound.frost_blade": "Клинок стужи",
+ "item.frostbound.ice_spear": "Ледяное копьё",
+ "item.frostbound.ice_axe": "Ледяная секира",
+ "item.frostbound.ice_pickaxe": "Ледяная кирка",
+ "item.frostbound.warm_tea": "Горячий чай",
+ "entity.frostbound.frozen": "Замёрзший",
+ "entity.frostbound.watcher": "Смотритель",
+ "entity.frostbound.giant_spider": "Ледяной паук",
+ "entity.frostbound.wendigo": "Вендиго"
+}

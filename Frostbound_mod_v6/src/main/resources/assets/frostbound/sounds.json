@@ -1,0 +1,64 @@
+{
+ "whisper": {
+  "sounds": [
+   "frostbound:whisper"
+  ]
+ },
+ "scream": {
+  "sounds": [
+   "frostbound:scream"
+  ]
+ },
+ "roar": {
+  "sounds": [
+   "frostbound:roar"
+  ]
+ },
+ "crack": {
+  "sounds": [
+   "frostbound:crack"
+  ]
+ },
+ "wind": {
+  "sounds": [
+   "frostbound:wind"
+  ]
+ },
+ "crunch": {
+  "sounds": [
+   "frostbound:crunch1",
+   "frostbound:crunch2",
+   "frostbound:crunch3"
+  ]
+ },
+ "blizzard": {
+  "sounds": [
+   "frostbound:blizzard"
+  ]
+ },
+ "stinger": {
+  "sounds": [
+   "frostbound:stinger"
+  ]
+ },
+ "spider": {
+  "sounds": [
+   "frostbound:spider"
+  ]
+ },
+ "beast": {
+  "sounds": [
+   "frostbound:beast"
+  ]
+ },
+ "howl": {
+  "sounds": [
+   "frostbound:howl"
+  ]
+ },
+ "breath": {
+  "sounds": [
+   "frostbound:breath"
+  ]
+ }
+}

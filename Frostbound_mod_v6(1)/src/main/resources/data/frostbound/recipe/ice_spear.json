@@ -1,0 +1,13 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "minecraft:iron_ingot",
+  "minecraft:blue_ice",
+  "minecraft:stick",
+  "minecraft:stick"
+ ],
+ "result": {
+  "id": "frostbound:ice_spear",
+  "count": 1
+ }
+}

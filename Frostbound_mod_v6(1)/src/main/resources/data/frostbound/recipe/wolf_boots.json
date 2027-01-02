@@ -1,0 +1,11 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "frostbound:wolf_pelt",
+  "frostbound:wolf_pelt"
+ ],
+ "result": {
+  "id": "frostbound:wolf_boots",
+  "count": 1
+ }
+}

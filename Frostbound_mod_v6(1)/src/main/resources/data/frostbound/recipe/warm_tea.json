@@ -1,0 +1,12 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  "minecraft:sweet_berries",
+  "minecraft:sugar",
+  "minecraft:glass_bottle"
+ ],
+ "result": {
+  "id": "frostbound:warm_tea",
+  "count": 1
+ }
+}

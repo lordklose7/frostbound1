@@ -1,0 +1,14 @@
+{
+ "layers": {
+  "humanoid": [
+   {
+    "texture": "frostbound:wolf"
+   }
+  ],
+  "humanoid_leggings": [
+   {
+    "texture": "frostbound:wolf"
+   }
+  ]
+ }
+}

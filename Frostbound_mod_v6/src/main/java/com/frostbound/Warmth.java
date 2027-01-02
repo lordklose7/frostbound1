@@ -11,6 +11,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -50,7 +51,14 @@ public class Warmth {
         }
         if (p.isSprinting() || !p.onGround() && !p.isInWater()) return -30;
         int gain = day == 9 ? 7 : 2 * day - 2;
-        return w.canSeeSky(pos.above()) ? gain : gain / 3;
+        if (!w.canSeeSky(pos.above())) gain /= 3;
+        // Каждая часть волчьей одежды убирает пятую часть холода
+        int pieces = 0;
+        if (p.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.WOLF_HOOD)) pieces++;
+        if (p.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.WOLF_CLOAK)) pieces++;
+        if (p.getItemBySlot(EquipmentSlot.LEGS).is(ModItems.WOLF_PANTS)) pieces++;
+        if (p.getItemBySlot(EquipmentSlot.FEET).is(ModItems.WOLF_BOOTS)) pieces++;
+        return gain * (5 - pieces) / 5;
     }
 
     private static boolean isHeat(BlockState s) {

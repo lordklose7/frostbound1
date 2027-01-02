@@ -7,5 +7,10 @@
  "entity.frostbound.frozen": "Замёрзший",
  "entity.frostbound.watcher": "Смотритель",
  "entity.frostbound.giant_spider": "Ледяной паук",
- "entity.frostbound.wendigo": "Вендиго"
+ "entity.frostbound.wendigo": "Вендиго",
+ "item.frostbound.wolf_hood": "Wolf Hood",
+ "item.frostbound.wolf_cloak": "Wolf Cloak",
+ "item.frostbound.wolf_pants": "Wolf Leggings",
+ "item.frostbound.wolf_boots": "Wolf Boots",
+ "item.frostbound.wolf_pelt": "Wolf Pelt"
 }

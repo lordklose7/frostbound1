@@ -12,6 +12,10 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.animal.Wolf;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.player.Player;
 
 public class Frostbound implements ModInitializer {
@@ -33,6 +37,13 @@ public class Frostbound implements ModInitializer {
                 }
             }
             return null;
+        });
+
+        ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
+            if (entity instanceof Wolf wolf && !wolf.isTame() && !wolf.isBaby() && entity.level() instanceof ServerLevel level) {
+                level.addFreshEntity(new ItemEntity(level, wolf.getX(), wolf.getY() + 0.3, wolf.getZ(),
+                    new ItemStack(ModItems.WOLF_PELT, 1 + level.random.nextInt(2))));
+            }
         });
 
         // Паук убил: скример

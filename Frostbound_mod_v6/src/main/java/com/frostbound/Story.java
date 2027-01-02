@@ -15,6 +15,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -27,6 +28,7 @@ import net.minecraft.world.phys.Vec3;
 public class Story {
     private static int ticks;
     private static int scareIn = -1;
+    private static final Map<UUID, Integer> STING = new HashMap<>();
     private static final Map<UUID, Integer> PENDING = new HashMap<>();   // скример через N тиков
     private static final Map<UUID, Integer> RESPAWN = new HashMap<>();
     private static final List<WatcherMob> SPIES = new ArrayList<>();
@@ -39,6 +41,7 @@ public class Story {
         SPIES.clear();
         SPY_AGE.clear();
         PENDING.clear();
+        STING.clear();
         RESPAWN.clear();
         if (ghost != null) ghost.discard();
         ghost = null;
@@ -102,7 +105,7 @@ public class Story {
         if (r.nextInt(day >= 7 ? 35 : 55) == 0) sound(w, pos.offset(r.nextInt(8) - 4, 1, r.nextInt(8) - 4), ModSounds.WHISPER, 1f, 0.9f);
         if (r.nextInt(70) == 0) sound(w, pos, ModSounds.BREATH, 0.8f, 1f);
         // Кто-то стоит вдалеке и смотрит
-        if (SPIES.isEmpty() && r.nextInt(day >= 7 ? 20 : 30) == 0) spy(w, p);
+        if (SPIES.isEmpty() && r.nextInt(day >= 7 ? 12 : 18) == 0 && !peek(w, p) && r.nextBoolean()) spy(w, p);
         if (day >= 7 && r.nextInt(60) == 0) sound(w, pos, SoundEvents.WARDEN_HEARTBEAT, 1.5f, 0.9f);
 
         if (day >= 7 && w.getEntitiesOfClass(GiantSpider.class, p.getBoundingBox().inflate(48), e -> true).size() < (day == 8 ? 2 : 1)
@@ -167,7 +170,6 @@ public class Story {
         float yaw = (float) Math.toDegrees(Math.atan2(-(p.getX() - b.getX()), p.getZ() - b.getZ()));
         WatcherMob mob = figure(w, Vec3.atBottomCenterOf(b), yaw);
         if (mob != null) {
-            mob.getAttribute(Attributes.SCALE).setBaseValue(1.4);
             SPIES.add(mob);
             SPY_AGE.put(mob, 600);
         }
@@ -179,7 +181,7 @@ public class Story {
             int left = SPY_AGE.getOrDefault(mob, 0) - 1;
             for (ServerPlayer p : players) {
                 Vec3 to = mob.getEyePosition().subtract(p.getEyePosition()).normalize();
-                if (left > 30 && p.getViewVector(1f).dot(to) > 0.97 && p.hasLineOfSight(mob)) left = 30;
+                if (left > 3 && p.getViewVector(1f).dot(to) > 0.975 && p.hasLineOfSight(mob)) left = 3;
                 if (p.distanceToSqr(mob) < 144) left = 0;
             }
             SPY_AGE.put(mob, left);
@@ -213,9 +215,9 @@ public class Story {
 
     private static void jumpscare(ServerPlayer p) {
         ServerLevel w = p.serverLevel();
-        p.playNotifySound(ModSounds.STINGER, SoundSource.HOSTILE, 1.5f, 1f);
-        if (p.getRandom().nextBoolean()) {
-            Shared.showFace(1, 900);
+        if (p.getRandom().nextInt(3) > 0) {
+            Shared.showFace(3, 3600);
+            STING.put(p.getUUID(), 40);
         } else {
             // Разворачивает тебя, а оно стоит вплотную
             float yaw = p.getYRot() + 180;
@@ -223,6 +225,7 @@ public class Story {
             if (ghost != null) ghost.discard();
             ghost = figure(w, p.position().add(Vec3.directionFromRotation(0, yaw).scale(0.9)).add(0, -0.2, 0), yaw + 180);
             ghostTime = 30;
+            p.playNotifySound(ModSounds.STINGER, SoundSource.HOSTILE, 1.5f, 1f);
             p.playNotifySound(ModSounds.SCREAM, SoundSource.HOSTILE, 1.5f, 1f);
         }
     }
@@ -242,11 +245,52 @@ public class Story {
     }
 
     private static void pending(MinecraftServer server) {
-        if (PENDING.isEmpty()) return;
+        if (PENDING.isEmpty()) {
+            stings(server);
+            return;
+        }
+        stings(server);
         PENDING.replaceAll((id, left) -> left - 1);
         for (ServerPlayer p : server.getPlayerList().getPlayers())
             if (PENDING.getOrDefault(p.getUUID(), 1) <= 0) jumpscare(p);
         PENDING.values().removeIf(left -> left <= 0);
+    }
+
+    private static void stings(MinecraftServer server) {
+        if (STING.isEmpty()) return;
+        STING.replaceAll((id, left) -> left - 1);
+        for (ServerPlayer p : server.getPlayerList().getPlayers())
+            if (STING.getOrDefault(p.getUUID(), 1) <= 0) {
+                p.playNotifySound(ModSounds.STINGER, SoundSource.HOSTILE, 1.5f, 1f);
+                p.playNotifySound(ModSounds.SCREAM, SoundSource.HOSTILE, 1.5f, 0.8f);
+            }
+        STING.values().removeIf(left -> left <= 0);
+    }
+
+    /** Выглядывает из-за ствола дерева. Возвращает false, если подходящего дерева нет. */
+    private static boolean peek(ServerLevel w, ServerPlayer p) {
+        Vec3 look = flatLook(p);
+        for (int i = 0; i < 300; i++) {
+            BlockPos trunk = p.blockPosition().offset(w.random.nextInt(49) - 24, 1, w.random.nextInt(49) - 24);
+            if (!w.getBlockState(trunk).is(BlockTags.LOGS) || !w.getBlockState(trunk.above()).is(BlockTags.LOGS)) continue;
+            Vec3 d = new Vec3(trunk.getX() + 0.5 - p.getX(), 0, trunk.getZ() + 0.5 - p.getZ());
+            double distance = d.length();
+            d = d.normalize();
+            double dot = look.dot(d);
+            if (distance < 10 || dot < 0.5 || dot > 0.93) continue;   // только краем глаза
+            int side = w.random.nextBoolean() ? 1 : -1;
+            Vec3 at = new Vec3(trunk.getX() + 0.5 + d.x * 0.8 - d.z * 0.65 * side, trunk.getY() - 1,
+                trunk.getZ() + 0.5 + d.z * 0.8 + d.x * 0.65 * side);
+            BlockPos feet = BlockPos.containing(at);
+            if (!w.getBlockState(feet.above()).canBeReplaced() || w.getBlockState(feet.below()).isAir()) continue;
+            float yaw = (float) Math.toDegrees(Math.atan2(-(p.getX() - at.x), p.getZ() - at.z));
+            WatcherMob mob = figure(w, at, yaw);
+            if (mob == null) return false;
+            SPIES.add(mob);
+            SPY_AGE.put(mob, 600);
+            return true;
+        }
+        return false;
     }
 
     /** 10 день: всё вернулось в норму. */
